@@ -403,6 +403,36 @@ h2 {
   color: var(--muted);
   max-width: 420px;
 }
+.edge-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.edge-links a {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--cloud);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.edge-links a:hover {
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+.edge-links a span {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 500;
+  margin-left: 6px;
+}
 
 /* Markets — no emoji, no heavy cards */
 .markets {
@@ -458,8 +488,11 @@ h2 {
 }
 .contact {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
+}
+@media (min-width: 861px) {
+  .contact { grid-template-columns: repeat(4, 1fr); }
 }
 .contact a {
   background: var(--white);
@@ -502,7 +535,8 @@ footer {
 
 @media (max-width: 860px) {
   .nav-links a:not(.button) { display: none; }
-  .split, .platform, .markets, .contact { grid-template-columns: 1fr; }
+  .split, .platform, .markets { grid-template-columns: 1fr; }
+  .contact { grid-template-columns: 1fr 1fr; }
   .market:first-child {
     padding-right: 0;
     border-right: 0;
@@ -533,6 +567,7 @@ footer {
   section { padding: 56px 0; }
   .cta { padding: 28px 22px; }
   .dims span { font-size: 12px; }
+  .contact { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -561,6 +596,7 @@ footer {
     <div class="nav-links">
       <a href="#audit">Intelligence Audit</a>
       <a href="#platform">Platform</a>
+      <a href="https://api.kervarix.com/portal" rel="noopener">Client portal</a>
       <a class="button" href="#contact">Request an Assessment</a>
     </div>
   </div>
@@ -701,7 +737,12 @@ footer {
           <div><b>Action → Results</b><span>Priorities and outcomes verified with linked evidence — the Intelligence Line made operational.</span></div>
         </div>
       </div>
-      <p class="note">Public site stays diagnose-first. Scored client surfaces use KII calculator v0.3 only.</p>
+      <p class="note">Public site stays diagnose-first. Live edge is interim <code>api.kervarix.com</code> — authenticated overview only; no fabricated scores on this page.</p>
+      <div class="edge-links" aria-label="Live API edge">
+        <a href="https://api.kervarix.com/portal" rel="noopener">Client portal <span>JWT · thin overview</span></a>
+        <a href="https://api.kervarix.com/docs" rel="noopener">API reference <span>/docs</span></a>
+        <a href="https://api.kervarix.com/health" rel="noopener">Live health <span>/health</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -736,6 +777,7 @@ footer {
         <a href="mailto:Kevinodhiamboonyango254@gmail.com?subject=KEVARIX%20Intelligence%20Assessment">Email Founder<small>Kevinodhiamboonyango254@gmail.com</small></a>
         <a href="https://wa.me/41762060238">WhatsApp / Phone<small>+41 76 206 02 38</small></a>
         <a href="https://www.linkedin.com/in/kelvin-odhiambo-b77432142">LinkedIn<small>Kelvin Odhiambo · Founder</small></a>
+        <a href="https://api.kervarix.com/portal" rel="noopener">Client portal<small>api.kervarix.com · authenticated</small></a>
       </div>
     </div>
   </div>
@@ -744,7 +786,10 @@ footer {
 <footer>
   <div class="wrap foot">
     <div><b>KEVARIX</b> · Technologies · Where Intelligence Becomes Results.</div>
-    <div>Switzerland × Kenya · © 2026 KEVARIX</div>
+    <div>
+      <a href="https://api.kervarix.com/health" rel="noopener">api.kervarix.com</a>
+      · Switzerland × Kenya · © 2026 KEVARIX
+    </div>
   </div>
 </footer>
 </body>
