@@ -1,6 +1,7 @@
 # KEVARIX public site — Workers Static Assets
 # Live Worker: kevarix-site (Custom Domains: kervarix.com, www.kervarix.com)
-# Interim edge uses typo zone kervarix.com until kevarix.com purchase + NS active.
+# Live edge locked on kervarix.com; brand kevarix.com purchase canceled.
+# Public CTAs / thin portal entry → https://api.kervarix.com
 name = "kevarix-site"
 compatibility_date = "2025-12-01"
 workers_dev = true
