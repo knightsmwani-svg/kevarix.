@@ -6,6 +6,17 @@
 <meta name="description" content="Kevarix Technologies helps organizations turn information into intelligence, intelligence into action, and action into measurable results. Diagnose first.">
 <meta name="theme-color" content="#081B2C">
 <title>KEVARIX Technologies — Where Intelligence Becomes Results</title>
+<link rel="canonical" href="https://kervarix.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEVARIX Technologies">
+<meta property="og:title" content="KEVARIX Technologies — Where Intelligence Becomes Results">
+<meta property="og:description" content="Kevarix Technologies helps organizations turn information into intelligence, intelligence into action, and action into measurable results. Diagnose first.">
+<meta property="og:url" content="https://kervarix.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="KEVARIX Technologies — Where Intelligence Becomes Results">
+<meta name="twitter:description" content="Kevarix Technologies helps organizations turn information into intelligence, intelligence into action, and action into measurable results. Diagnose first.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -13,9 +24,11 @@
 :root {
   --navy: #081B2C;
   --blue: #176BFF;
+  --blue-ink: #0B4FD6;
   --cyan: #19C7D8;
   --ink: #252B33;
-  --muted: #6B7680;
+  --muted: #475569;
+  --nav: #334155;
   --cloud: #F3F6F8;
   --line: #DCE3E8;
   --white: #FFFFFF;
@@ -24,10 +37,14 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
 body {
   margin: 0;
   font-family: var(--font-body);
+  font-size: 17px;
   color: var(--ink);
   line-height: 1.6;
   background: var(--white);
@@ -35,16 +52,38 @@ body {
 a { text-decoration: none; color: inherit; }
 .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
 
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 80;
+  background: var(--navy);
+  color: var(--white);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
 /* Wordmark — Intelligence Line treatment */
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   color: var(--navy);
+  min-width: 0;
 }
 .brand-mark {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
 }
 .brand-text {
@@ -58,11 +97,11 @@ a { text-decoration: none; color: inherit; }
   display: block;
   margin-top: 5px;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #475569;
 }
 
 nav {
@@ -79,16 +118,59 @@ nav {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  position: relative;
+}
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
 .nav-links {
   display: flex;
   align-items: center;
   gap: 22px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--nav);
 }
 .nav-links a:hover { color: var(--navy); }
+.nav-cta {
+  white-space: nowrap;
+}
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--navy);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  position: relative;
+}
+.nav-toggle span::before,
+.nav-toggle span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.nav-toggle span::before { top: -6px; }
+.nav-toggle span::after { top: 6px; }
+.nav-toggle[aria-expanded="true"] span { background: transparent; }
+.nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
 
 .button {
   display: inline-flex;
@@ -100,7 +182,7 @@ nav {
   padding: 13px 18px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 0.01em;
   transition: transform 0.2s ease, background 0.2s ease;
 }
@@ -133,9 +215,15 @@ nav {
   pointer-events: none;
 }
 .hero .wrap { position: relative; z-index: 1; }
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.72fr);
+  gap: 40px;
+  align-items: center;
+}
 .eyebrow {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -143,12 +231,12 @@ nav {
 }
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(42px, 6.5vw, 76px);
+  font-size: clamp(40px, 5.4vw, 68px);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.045em;
   margin: 18px 0 20px;
-  max-width: 14ch;
+  max-width: 16ch;
 }
 .hero .lede {
   font-size: 18px;
@@ -160,11 +248,43 @@ nav {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 48px;
+  margin-bottom: 0;
 }
 .hero .button.primary {
   background: var(--white);
   color: var(--navy);
+}
+
+.method-visual {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 24px 24px 18px;
+}
+.method-visual .eyebrow { margin-bottom: 16px; }
+.method-visual ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.method-visual li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+}
+.method-visual li:first-child { border-top: 0; }
+.method-visual .n {
+  color: var(--cyan);
+  font-size: 14px;
+  letter-spacing: 0.06em;
 }
 
 /* Intelligence Line — conversion chain as hero visual */
@@ -172,13 +292,13 @@ nav {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0;
-  max-width: 920px;
+  margin-top: 48px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 28px;
 }
 .intel-step {
   position: relative;
-  padding: 0 18px 0 0;
+  padding: 0 36px 0 0;
   opacity: 0;
   transform: translateY(10px);
   animation: rise 0.7s ease forwards;
@@ -190,16 +310,16 @@ nav {
 .intel-step:not(:last-child)::after {
   content: "→";
   position: absolute;
-  right: 4px;
+  right: 14px;
   top: 2px;
-  color: var(--blue);
+  color: #19C7D8;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 18px;
 }
 .intel-step strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -207,8 +327,8 @@ nav {
 }
 .intel-step span {
   display: block;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.62);
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.72);
   max-width: 18ch;
   line-height: 1.45;
 }
@@ -220,11 +340,15 @@ nav {
 section { padding: 80px 0; }
 .kicker {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--blue);
+}
+.soft .kicker,
+.soft .step-num {
+  color: var(--blue-ink);
 }
 h2 {
   font-family: var(--font-display);
@@ -261,7 +385,7 @@ h2 {
 }
 .friction-item b {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--blue);
@@ -277,6 +401,7 @@ h2 {
   margin: 0;
   color: var(--muted);
   max-width: 560px;
+  font-size: 17px;
 }
 
 .principle {
@@ -299,15 +424,18 @@ h2 {
 }
 .principle p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.78);
   max-width: 720px;
+  font-size: 17px;
 }
 .principle .method {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   margin-top: 14px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 0.04em;
   color: var(--cyan);
 }
@@ -320,6 +448,13 @@ h2 {
   align-items: start;
   margin-top: 32px;
 }
+.kii-panel { margin: 0; }
+.kii-panel .kicker { margin-top: 0; }
+.kii-panel h2 {
+  font-size: clamp(26px, 3.2vw, 36px);
+  max-width: 16ch;
+  margin-top: 10px;
+}
 .steps { display: grid; gap: 10px; }
 .step {
   display: grid;
@@ -329,36 +464,41 @@ h2 {
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
+.step:first-child { padding-top: 0; }
 .step:last-child { border-bottom: 0; }
 .step-num {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--blue);
   letter-spacing: 0.04em;
 }
 .step b {
   display: block;
   font-family: var(--font-display);
+  font-size: 16px;
   color: var(--navy);
   margin-bottom: 2px;
 }
-.step span { color: var(--muted); font-size: 14px; }
+.step span { color: var(--muted); font-size: 16px; }
 
 .dims {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
   margin-top: 20px;
 }
 .dims span {
-  font-size: 13px;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--ink);
   background: var(--white);
   border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 8px 12px;
+  border-radius: 12px;
+  padding: 10px 14px;
 }
 
 /* Platform honesty — Technologies */
@@ -366,7 +506,7 @@ h2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
-  align-items: center;
+  align-items: start;
 }
 .pipeline {
   display: grid;
@@ -379,11 +519,12 @@ h2 {
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
 }
+.pipe-row:first-child { padding-top: 0; }
 .pipe-row:last-child { border-bottom: 0; }
 .pipe-dot {
   width: 10px;
   height: 10px;
-  margin-top: 7px;
+  margin-top: 8px;
   border-radius: 50%;
   background: var(--blue);
   box-shadow: 0 0 0 4px rgba(23, 107, 255, 0.12);
@@ -394,44 +535,19 @@ h2 {
   display: block;
   font-family: var(--font-display);
   color: var(--navy);
-  font-size: 15px;
+  font-size: 16px;
 }
-.pipe-row span { font-size: 14px; color: var(--muted); }
-.note {
-  margin-top: 18px;
-  font-size: 13px;
+.pipe-row span { font-size: 16px; color: var(--muted); }
+.client-line {
+  margin: 20px 0 0;
+  font-size: 16px;
   color: var(--muted);
-  max-width: 420px;
 }
-.edge-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-.edge-links a {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+.client-line a {
   color: var(--navy);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 14px;
-  background: var(--cloud);
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-.edge-links a:hover {
-  border-color: var(--blue);
-  transform: translateY(-1px);
-}
-.edge-links a span {
-  color: var(--muted);
-  font-family: var(--font-body);
-  font-weight: 500;
-  margin-left: 6px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Markets — no emoji, no heavy cards */
@@ -450,7 +566,7 @@ h2 {
 .market:last-child { padding-left: 40px; }
 .market .place {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -468,7 +584,7 @@ h2 {
   color: var(--navy);
   margin: 0 0 10px;
 }
-.market p { margin: 0; color: var(--muted); max-width: 36ch; }
+.market p { margin: 0; color: var(--muted); max-width: 36ch; font-size: 17px; }
 
 /* CTA */
 .cta {
@@ -482,43 +598,60 @@ h2 {
 .cta .eyebrow { margin-bottom: 8px; }
 .cta h2 { color: var(--white); max-width: 16ch; }
 .cta > p {
-  color: rgba(255, 255, 255, 0.74);
+  color: rgba(255, 255, 255, 0.78);
   max-width: 640px;
   margin: 0 0 28px;
+  font-size: 17px;
 }
 .contact {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
-@media (min-width: 861px) {
-  .contact { grid-template-columns: repeat(4, 1fr); }
-}
 .contact a {
+  min-width: 0;
   background: var(--white);
   color: var(--navy);
   border-radius: 12px;
   padding: 16px 18px;
   font-family: var(--font-display);
   font-weight: 700;
+  font-size: 16px;
   transition: transform 0.2s ease;
+}
+.contact a.email-founder {
+  grid-column: 1 / -1;
+  background: var(--white);
+  box-shadow: inset 0 0 0 2px rgba(25, 199, 216, 0.55);
 }
 .contact a:hover { transform: translateY(-2px); }
 .contact small {
   display: block;
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 4px;
-  overflow-wrap: anywhere;
 }
+.contact .email-address {
+  white-space: nowrap;
+}
+.portal-link {
+  margin: 20px 0 0;
+  font-size: 15px;
+}
+.portal-link a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.portal-link a:hover { color: var(--white); }
 
 footer {
   border-top: 1px solid var(--line);
   padding: 28px 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
 }
 .foot {
   display: flex;
@@ -534,7 +667,36 @@ footer {
 }
 
 @media (max-width: 860px) {
-  .nav-links a:not(.button) { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 16px 40px rgba(8, 27, 44, 0.12);
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 14px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    border-radius: 10px;
+  }
+  .nav-links a:hover { background: var(--cloud); }
+  .hero-layout { grid-template-columns: 1fr; gap: 32px; }
+  .hero-actions { margin-bottom: 0; }
   .split, .platform, .markets { grid-template-columns: 1fr; }
   .contact { grid-template-columns: 1fr 1fr; }
   .market:first-child {
@@ -543,39 +705,95 @@ footer {
     padding-bottom: 24px;
   }
   .market:last-child { padding-left: 0; padding-top: 24px; }
-  .intel-line { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
-  .intel-step:nth-child(2)::after { display: none; }
+  .intel-line {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 36px;
+  }
+  .intel-step { padding-right: 0; padding-bottom: 10px; }
+  .intel-step:not(:last-child)::after {
+    content: "↓";
+    right: auto;
+    left: 0;
+    top: auto;
+    bottom: -18px;
+  }
 }
 
 @media (max-width: 600px) {
   .wrap { width: min(100% - 28px, 1120px); }
   .hero { padding: 56px 0 48px; }
   .hero h1 { font-size: 40px; max-width: none; }
-  .hero .lede { font-size: 16px; }
-  .hero-actions { margin-bottom: 36px; }
-  .intel-line { grid-template-columns: 1fr; gap: 16px; }
-  .intel-step:not(:last-child)::after {
+  .hero .lede { font-size: 17px; }
+  .intel-line { grid-template-columns: 1fr; gap: 22px; }
+  .intel-step { padding-right: 0; padding-bottom: 10px; }
+  .intel-step:not(:last-child)::after,
+  .intel-step:nth-child(2)::after {
     content: "↓";
     display: block;
     right: auto;
     left: 0;
     top: auto;
-    bottom: -14px;
+    bottom: -18px;
   }
-  .intel-step { padding-bottom: 8px; }
   .friction-item { grid-template-columns: 1fr; gap: 6px; }
   section { padding: 56px 0; }
   .cta { padding: 28px 22px; }
-  .dims span { font-size: 12px; }
   .contact { grid-template-columns: 1fr; }
+  .contact a.email-founder { grid-column: auto; }
+  .dims { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .nav { gap: 10px; }
+  .nav-end { gap: 10px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-sub { display: none; }
+  .nav-cta {
+    white-space: nowrap;
+    padding: 10px 10px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-text { font-size: 15px; letter-spacing: 0.08em; }
+  .cta { padding: 24px 16px; }
+  .contact a { padding: 14px 12px; }
+  .contact .email-address {
+    font-size: 13px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .wrap { width: min(100% - 20px, 1120px); }
+  .contact .email-address { font-size: 12px; }
+}
+
+@media (max-width: 340px) {
+  .brand-text { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .intel-step { opacity: 1; transform: none; }
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="KEVARIX Technologies home">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <svg class="brand-mark" viewBox="5 2 22 27" aria-hidden="true">
         <path fill="#081B2C" d="M6 4h6v24H6z"/>
         <path fill="#081B2C" d="M14 15.5L26 4h-7.2L14 10.2z"/>
         <path fill="url(#kGrad)" d="M14 16.5L18.8 22H26L14 16.5z"/>
@@ -593,23 +811,43 @@ footer {
         <span class="brand-sub">Technologies</span>
       </span>
     </a>
-    <div class="nav-links">
-      <a href="#audit">Intelligence Audit</a>
-      <a href="#platform">Platform</a>
-      <a href="https://api.kervarix.com/portal" rel="noopener">Client portal</a>
-      <a class="button" href="#contact">Request an Assessment</a>
+    <div class="nav-end">
+      <div class="nav-links" id="site-nav">
+        <a href="#audit">Intelligence Audit</a>
+        <a href="#platform">Platform</a>
+        <a href="https://api.kervarix.com/portal" rel="noopener">Client portal</a>
+      </div>
+      <a class="button nav-cta" href="#contact">Request an Assessment</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span aria-hidden="true"></span>
+      </button>
     </div>
   </div>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow">Kevarix Technologies · Organizational Intelligence</div>
-    <h1>Where Intelligence Becomes Results.</h1>
-    <p class="lede">We help organizations find where time, information, and operational capability are wasted — and what management should improve first.</p>
-    <div class="hero-actions">
-      <a class="button primary" href="#contact">Request an Intelligence Assessment</a>
-      <a class="button ghost" href="#audit">Explore the method</a>
+    <div class="hero-layout">
+      <div>
+        <div class="eyebrow">Kevarix Technologies · Organizational Intelligence</div>
+        <h1>Where Intelligence Becomes Results.</h1>
+        <p class="lede">We help organizations find where time, information, and operational capability are wasted — and what management should improve first.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#contact">Request an Intelligence Assessment</a>
+          <a class="button ghost" href="#audit">Explore the method</a>
+        </div>
+      </div>
+      <aside class="method-visual" aria-label="Kevarix method">
+        <div class="eyebrow">The method</div>
+        <ol>
+          <li><span class="n">01</span> Diagnose</li>
+          <li><span class="n">02</span> Measure</li>
+          <li><span class="n">03</span> Prioritize</li>
+          <li><span class="n">04</span> Improve</li>
+          <li><span class="n">05</span> Reassess</li>
+        </ol>
+      </aside>
     </div>
     <div class="intel-line" aria-label="The Intelligence Line">
       <div class="intel-step">
@@ -663,7 +901,13 @@ footer {
     <div class="principle">
       <strong>We don’t sell AI first. We diagnose first.</strong>
       <p>People invest in better outcomes, not technology. Measure capability before prescribing tools.</p>
-      <span class="method">Diagnose → Measure → Prioritize → Improve → Reassess</span>
+      <span class="method" aria-label="Diagnose, Measure, Prioritize, Improve, Reassess">
+        <span>Diagnose</span>
+        <span>→ Measure</span>
+        <span>→ Prioritize</span>
+        <span>→ Improve</span>
+        <span>→ Reassess</span>
+      </span>
     </div>
   </div>
 </section>
@@ -696,9 +940,9 @@ footer {
           <div><b>Reassess</b><span>Measure what changed and what management should improve next.</span></div>
         </div>
       </div>
-      <div>
+      <div class="kii-panel">
         <div class="kicker">Kevarix Intelligence Index (KII)</div>
-        <h2 style="font-size:clamp(26px,3.2vw,36px);max-width:16ch;margin-top:10px">Eight capabilities. One evidence-led score.</h2>
+        <h2>Eight capabilities. One evidence-led score.</h2>
         <p class="lead">Evidence before opinion. Client scores are supported by evidence — never fabricated as marketing results.</p>
         <div class="dims" aria-label="KII dimensions">
           <span>Strategy &amp; Leadership</span>
@@ -737,12 +981,7 @@ footer {
           <div><b>Action → Results</b><span>Priorities and outcomes verified with linked evidence — the Intelligence Line made operational.</span></div>
         </div>
       </div>
-      <p class="note">Public site stays diagnose-first. Live edge is interim <code>api.kervarix.com</code> — authenticated overview only; no fabricated scores on this page.</p>
-      <div class="edge-links" aria-label="Live API edge">
-        <a href="https://api.kervarix.com/portal" rel="noopener">Client portal <span>JWT · thin overview</span></a>
-        <a href="https://api.kervarix.com/docs" rel="noopener">API reference <span>/docs</span></a>
-        <a href="https://api.kervarix.com/health" rel="noopener">Live health <span>/health</span></a>
-      </div>
+      <p class="client-line">Existing clients: <a href="https://api.kervarix.com/portal" rel="noopener">Client portal →</a></p>
     </div>
   </div>
 </section>
@@ -774,23 +1013,50 @@ footer {
       <h2>Request an Intelligence Assessment.</h2>
       <p>KEVARIX is selecting a limited number of organizations for its founding-client program. We diagnose first, establish evidence, and determine where improvement can create real business value.</p>
       <div class="contact">
-        <a href="mailto:Kevinodhiamboonyango254@gmail.com?subject=KEVARIX%20Intelligence%20Assessment">Email Founder<small>Kevinodhiamboonyango254@gmail.com</small></a>
+        <a class="email-founder" href="mailto:Kevinodhiamboonyango254@gmail.com?subject=KEVARIX%20Intelligence%20Assessment">Email Founder<small class="email-address">Kevinodhiamboonyango254@<wbr>gmail.com</small></a>
         <a href="https://wa.me/41762060238">WhatsApp / Phone<small>+41 76 206 02 38</small></a>
         <a href="https://www.linkedin.com/in/kelvin-odhiambo-b77432142">LinkedIn<small>Kelvin Odhiambo · Founder</small></a>
-        <a href="https://api.kervarix.com/portal" rel="noopener">Client portal<small>api.kervarix.com · authenticated</small></a>
       </div>
+      <p class="portal-link">Existing clients: <a href="https://api.kervarix.com/portal" rel="noopener">Client portal →</a></p>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap foot">
     <div><b>KEVARIX</b> · Technologies · Where Intelligence Becomes Results.</div>
-    <div>
-      <a href="https://api.kervarix.com/health" rel="noopener">api.kervarix.com</a>
-      · Switzerland × Kenya · © 2026 KEVARIX
-    </div>
+    <div>Switzerland × Kenya · © 2026 KEVARIX</div>
   </div>
 </footer>
+<script>
+(function () {
+  var toggle = document.querySelector(".nav-toggle");
+  var panel = document.getElementById("site-nav");
+  if (!toggle || !panel) return;
+
+  function setOpen(open) {
+    panel.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  toggle.addEventListener("click", function () {
+    setOpen(!panel.classList.contains("is-open"));
+  });
+
+  panel.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () { setOpen(false); });
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setOpen(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 860) setOpen(false);
+  });
+})();
+</script>
 </body>
 </html>

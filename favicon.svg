@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="KEVARIX">
+  <rect width="32" height="32" rx="7" fill="#081B2C"/>
+  <path fill="#FFFFFF" d="M8 6.5h4.4v19H8z"/>
+  <path fill="#FFFFFF" d="M13.6 15.2L22.8 6.5h-5.2l-4 4.1z"/>
+  <path fill="#19C7D8" d="M13.6 16.6l3.6 4.2H22.8L13.6 16.6z"/>
+  <path stroke="#19C7D8" stroke-width="1.8" stroke-linecap="round" fill="none" d="M18.2 9.2L23.4 5"/>
+  <path fill="#19C7D8" d="M23.4 5l-3.2.3 1.7 2.8z"/>
+</svg>
