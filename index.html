@@ -83,7 +83,7 @@ a { text-decoration: none; color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: var(--navy);
+  color: #0B1220;
   min-width: 0;
 }
 .brand-mark {
@@ -97,14 +97,15 @@ a { text-decoration: none; color: inherit; }
   letter-spacing: 0.14em;
   font-size: 18px;
   line-height: 1;
+  color: #0B1220;
 }
 .brand-sub {
   display: block;
   margin-top: 5px;
   font-family: var(--font-body);
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #475569;
 }
@@ -246,14 +247,16 @@ nav {
 .hero h1 {
   font-family: var(--font-display);
   font-size: clamp(40px, 5.4vw, 68px);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
-  margin: 18px 0 20px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  margin: 18px 0 22px;
   max-width: 16ch;
+  border-bottom-color: #22D3EE;
 }
 .hero .lede {
   font-size: 18px;
+  font-weight: 500;
   max-width: 560px;
   color: rgba(255, 255, 255, 0.78);
   margin: 0 0 28px;
@@ -285,7 +288,7 @@ nav {
 }
 .method-visual li {
   display: grid;
-  grid-template-columns: 36px 1fr;
+  grid-template-columns: 28px 1fr;
   gap: 12px;
   align-items: center;
   min-height: 48px;
@@ -296,9 +299,17 @@ nav {
 }
 .method-visual li:first-child { border-top: 0; }
 .method-visual .n {
-  color: var(--cyan);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(34, 211, 238, 0.16);
+  color: #22D3EE;
   font-size: 14px;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -352,7 +363,17 @@ nav {
   to { opacity: 1; transform: translateY(0); }
 }
 
-section { padding: 80px 0; }
+section,
+.founder,
+#challenge,
+#audit,
+#platform,
+#markets,
+#founder,
+#contact {
+  scroll-margin-top: 16px;
+}
+section { padding: 88px 0 80px; }
 .kicker {
   font-family: var(--font-display);
   font-size: 14px;
@@ -365,18 +386,32 @@ section { padding: 80px 0; }
 .soft .step-num {
   color: var(--blue-ink);
 }
+h1,
+h2,
+h3,
+.founder-name {
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--navy);
+}
 h2 {
   font-family: var(--font-display);
   font-size: clamp(30px, 4.2vw, 48px);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
   color: var(--navy);
-  margin: 12px 0 16px;
-  max-width: 18ch;
+  margin: 12px 0 18px;
+  max-width: min(18ch, 100%);
+}
+h3 {
+  padding-bottom: 8px;
+  border-bottom-color: var(--blue-ink);
 }
 .lead {
   font-size: 17px;
+  font-weight: 500;
   color: var(--muted);
   max-width: 640px;
   margin: 0;
@@ -411,7 +446,7 @@ h2 {
   font-size: 18px;
   font-weight: 700;
   color: var(--navy);
-  margin: 0 0 6px;
+  margin: 0 0 10px;
 }
 .friction-item p {
   margin: 0;
@@ -434,8 +469,8 @@ h2 {
   display: block;
   font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   margin-bottom: 8px;
 }
 .principle p {
@@ -463,18 +498,20 @@ h2 {
   gap: 40px;
   align-items: start;
   margin-top: 32px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #CBD5E1;
 }
 .kii-panel { margin: 0; }
 .kii-panel .kicker { margin-top: 0; }
 .kii-panel h2 {
   font-size: clamp(26px, 3.2vw, 36px);
-  max-width: 16ch;
+  max-width: min(16ch, 100%);
   margin-top: 10px;
 }
 .steps { display: grid; gap: 10px; }
 .step {
   display: grid;
-  grid-template-columns: 40px 1fr;
+  grid-template-columns: 28px 1fr;
   gap: 14px;
   align-items: start;
   padding: 16px 0;
@@ -483,11 +520,19 @@ h2 {
 .step:first-child { padding-top: 0; }
 .step:last-child { border-bottom: 0; }
 .step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: rgba(23, 107, 255, 0.1);
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 15px;
-  color: var(--blue);
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--blue-ink);
+  letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
 .step b {
@@ -522,7 +567,7 @@ h2 {
   margin: 40px 0 0;
   padding: 28px;
   background: var(--white);
-  border: 1px solid var(--line);
+  border: 1px solid #CBD5E1;
   border-radius: 20px;
 }
 .deliverable-label {
@@ -537,10 +582,11 @@ h2 {
 .deliverable h3.deliverable-title {
   font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--navy);
-  margin: 0 0 8px;
+  margin: 0 0 12px;
+  border-bottom-color: var(--navy);
 }
 .deliverable-note {
   margin: 0 0 22px;
@@ -555,27 +601,33 @@ h2 {
 }
 .deliverable-stage {
   background: var(--cloud);
-  border: 1px solid var(--line);
+  border: 1px solid #CBD5E1;
   border-radius: 16px;
   padding: 18px 18px 16px;
   min-width: 0;
 }
 .deliverable-stage .n {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 79, 214, 0.1);
   font-family: var(--font-display);
   font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--blue-ink);
   font-variant-numeric: tabular-nums;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .deliverable-stage h3 {
   font-family: var(--font-display);
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--navy);
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
 .deliverable-stage p,
 .deliverable-stage li {
@@ -670,16 +722,18 @@ h2 {
 .market h3 {
   font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--navy);
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 .market p { margin: 0; color: var(--muted); max-width: 36ch; font-size: 17px; }
 
 .founder {
-  padding: 56px 0;
+  padding: 40px 0;
   background: var(--white);
   border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .founder-inner {
   display: flex;
@@ -692,16 +746,23 @@ h2 {
   margin: 8px 0 0;
   font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--navy);
+  max-width: 100%;
 }
 .founder a {
   color: var(--navy);
   font-weight: 700;
   font-size: 16px;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(15, 23, 42, 0.28);
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+.founder a:hover {
+  text-decoration-color: rgba(15, 23, 42, 0.72);
 }
 
 /* CTA */
@@ -713,39 +774,47 @@ h2 {
   border-radius: 24px;
   padding: 44px;
 }
-.cta .eyebrow { margin-bottom: 8px; }
-.cta h2 { color: var(--white); max-width: 16ch; }
+.cta .eyebrow { margin-bottom: 10px; }
+.cta h2 {
+  color: var(--white);
+  max-width: min(16ch, 100%);
+  border-bottom-color: #22D3EE;
+}
 .cta > p {
   color: rgba(255, 255, 255, 0.78);
   max-width: 640px;
   margin: 0 0 28px;
   font-size: 17px;
+  font-weight: 500;
 }
 .contact {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
 .contact a {
   min-width: 0;
   background: var(--white);
   color: var(--navy);
+  border: 1px solid rgba(15, 23, 42, 0.1);
   border-radius: 12px;
   padding: 16px 18px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 16px;
-  transition: transform 0.2s ease;
+  box-shadow: 0 10px 24px rgba(8, 27, 44, 0.16);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .contact a.email-founder,
-.contact a.whatsapp-path {
-  background: var(--white);
-  box-shadow: inset 0 0 0 2px rgba(25, 199, 216, 0.55);
-}
+.contact a.whatsapp-path,
 .contact a.linkedin-path {
-  grid-column: 1 / -1;
+  background: var(--white);
+  box-shadow: 0 10px 24px rgba(8, 27, 44, 0.16);
 }
-.contact a:hover { transform: translateY(-2px); }
+.contact a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(23, 107, 255, 0.38);
+}
 .contact small {
   display: block;
   font-family: var(--font-body);
@@ -758,6 +827,9 @@ h2 {
   font-size: 15px;
   white-space: normal;
   overflow-wrap: break-word;
+}
+#contact {
+  padding-top: 48px;
 }
 .portal-link {
   margin: 20px 0 0;
@@ -821,7 +893,7 @@ footer {
   .hero-layout { grid-template-columns: 1fr; gap: 32px; }
   .hero-actions { margin-bottom: 0; }
   .split, .platform, .markets, .deliverable-flow { grid-template-columns: 1fr; }
-  .contact { grid-template-columns: 1fr 1fr; }
+  .contact { grid-template-columns: 1fr; }
   .market:first-child {
     padding-right: 0;
     border-right: 0;
@@ -846,7 +918,7 @@ footer {
 @media (max-width: 600px) {
   .wrap { width: min(100% - 28px, 1120px); }
   .hero { padding: 56px 0 48px; }
-  .hero h1 { font-size: 40px; max-width: none; }
+  .hero h1 { font-size: 40px; max-width: 100%; }
   .hero .lede { font-size: 17px; }
   .intel-line { grid-template-columns: 1fr; gap: 22px; }
   .intel-step { padding-right: 0; padding-bottom: 10px; }
@@ -860,10 +932,15 @@ footer {
     bottom: -18px;
   }
   .friction-item { grid-template-columns: 1fr; gap: 6px; }
-  section { padding: 56px 0; }
+  section { padding: 64px 0 56px; }
   .cta { padding: 28px 22px; }
   .contact { grid-template-columns: 1fr; }
-  .contact a.linkedin-path { grid-column: auto; }
+  .founder-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  #contact { padding-top: 40px; }
   .dims { grid-template-columns: 1fr 1fr; }
   .deliverable { padding: 22px 18px; }
 }
@@ -1091,17 +1168,17 @@ footer {
       <p class="deliverable-note">This is the engagement structure a client receives. It is not a scored result, and it does not represent any organization.</p>
       <div class="deliverable-flow">
         <article class="deliverable-stage">
-          <span class="n">01</span>
+          <span class="n">Phase 1</span>
           <h3>Diagnose</h3>
           <p>Understand how leadership, people, processes, information, and technology work together before recommending solutions.</p>
         </article>
         <article class="deliverable-stage">
-          <span class="n">02</span>
+          <span class="n">Phase 2</span>
           <h3>Baseline</h3>
           <p>Establish an evidence-backed KII capability baseline across the eight dimensions. Scores appear only when evidence supports them.</p>
         </article>
         <article class="deliverable-stage">
-          <span class="n">03</span>
+          <span class="n">Phase 3</span>
           <h3>30/60/90-day roadmap</h3>
           <ol>
             <li>30 days — stabilize the highest-priority findings.</li>
@@ -1167,7 +1244,7 @@ footer {
       <div class="kicker" id="founder-heading">Founder</div>
       <p class="founder-name">Kelvin Odhiambo · Founder · Switzerland × Kenya</p>
     </div>
-    <a href="https://www.linkedin.com/in/kelvin-odhiambo-b77432142">LinkedIn →</a>
+    <a class="founder-link" href="https://www.linkedin.com/in/kelvin-odhiambo-b77432142">LinkedIn →</a>
   </div>
 </section>
 
