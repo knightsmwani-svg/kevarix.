@@ -14,9 +14,14 @@
 <meta property="og:title" content="KEVARIX Technologies — Where Intelligence Becomes Results">
 <meta property="og:description" content="Kevarix Technologies helps organizations turn information into intelligence, intelligence into action, and action into measurable results. Diagnose first.">
 <meta property="og:url" content="https://kervarix.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://kervarix.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KEVARIX Technologies — Where Intelligence Becomes Results">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KEVARIX Technologies — Where Intelligence Becomes Results">
 <meta name="twitter:description" content="Kevarix Technologies helps organizations turn information into intelligence, intelligence into action, and action into measurable results. Diagnose first.">
+<meta name="twitter:image" content="https://kervarix.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -29,7 +34,7 @@
   --ink: #252B33;
   --muted: #475569;
   --nav: #334155;
-  --cloud: #F3F6F8;
+  --cloud: #E8EEF3;
   --line: #DCE3E8;
   --white: #FFFFFF;
   --font-display: "Manrope", system-ui, sans-serif;
@@ -97,7 +102,7 @@ a { text-decoration: none; color: inherit; }
   display: block;
   margin-top: 5px;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -205,6 +210,15 @@ nav {
   color: var(--white);
   padding: 88px 0 72px;
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.07;
+  pointer-events: none;
+}
 .hero::after {
   content: "";
   position: absolute;
@@ -223,7 +237,7 @@ nav {
 }
 .eyebrow {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -285,6 +299,7 @@ nav {
   color: var(--cyan);
   font-size: 14px;
   letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Intelligence Line — conversion chain as hero visual */
@@ -340,7 +355,7 @@ nav {
 section { padding: 80px 0; }
 .kicker {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -389,6 +404,7 @@ h2 {
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--blue);
+  font-variant-numeric: tabular-nums;
 }
 .friction-item h3 {
   font-family: var(--font-display);
@@ -472,6 +488,7 @@ h2 {
   font-size: 15px;
   color: var(--blue);
   letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
 }
 .step b {
   display: block;
@@ -499,6 +516,79 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 10px 14px;
+}
+
+.deliverable {
+  margin: 40px 0 0;
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.deliverable-label {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-ink);
+}
+.deliverable h3.deliverable-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.deliverable-note {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 68ch;
+}
+.deliverable-flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.deliverable-stage {
+  background: var(--cloud);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  min-width: 0;
+}
+.deliverable-stage .n {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--blue-ink);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 8px;
+}
+.deliverable-stage h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.deliverable-stage p,
+.deliverable-stage li {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.deliverable-stage ol {
+  margin: 0;
+  padding: 0 0 0 18px;
+  display: grid;
+  gap: 6px;
 }
 
 /* Platform honesty — Technologies */
@@ -566,7 +656,7 @@ h2 {
 .market:last-child { padding-left: 40px; }
 .market .place {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -585,6 +675,34 @@ h2 {
   margin: 0 0 10px;
 }
 .market p { margin: 0; color: var(--muted); max-width: 36ch; font-size: 17px; }
+
+.founder {
+  padding: 56px 0;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+.founder-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.founder-name {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+.founder a {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* CTA */
 .cta {
@@ -619,10 +737,13 @@ h2 {
   font-size: 16px;
   transition: transform 0.2s ease;
 }
-.contact a.email-founder {
-  grid-column: 1 / -1;
+.contact a.email-founder,
+.contact a.whatsapp-path {
   background: var(--white);
   box-shadow: inset 0 0 0 2px rgba(25, 199, 216, 0.55);
+}
+.contact a.linkedin-path {
+  grid-column: 1 / -1;
 }
 .contact a:hover { transform: translateY(-2px); }
 .contact small {
@@ -634,7 +755,9 @@ h2 {
   margin-top: 4px;
 }
 .contact .email-address {
-  white-space: nowrap;
+  font-size: 15px;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 .portal-link {
   margin: 20px 0 0;
@@ -697,7 +820,7 @@ footer {
   .nav-links a:hover { background: var(--cloud); }
   .hero-layout { grid-template-columns: 1fr; gap: 32px; }
   .hero-actions { margin-bottom: 0; }
-  .split, .platform, .markets { grid-template-columns: 1fr; }
+  .split, .platform, .markets, .deliverable-flow { grid-template-columns: 1fr; }
   .contact { grid-template-columns: 1fr 1fr; }
   .market:first-child {
     padding-right: 0;
@@ -740,8 +863,9 @@ footer {
   section { padding: 56px 0; }
   .cta { padding: 28px 22px; }
   .contact { grid-template-columns: 1fr; }
-  .contact a.email-founder { grid-column: auto; }
+  .contact a.linkedin-path { grid-column: auto; }
   .dims { grid-template-columns: 1fr 1fr; }
+  .deliverable { padding: 22px 18px; }
 }
 
 @media (max-width: 480px) {
@@ -752,26 +876,31 @@ footer {
   .brand-sub { display: none; }
   .nav-cta {
     white-space: nowrap;
-    padding: 10px 10px;
-    font-size: 13px;
+    padding: 10px 12px;
+    font-size: 14px;
     border-radius: 10px;
   }
 }
 
 @media (max-width: 400px) {
-  .brand-text { font-size: 15px; letter-spacing: 0.08em; }
+  .wrap { width: min(100% - 20px, 1120px); }
+  .nav { gap: 8px; }
+  .nav-end { gap: 8px; }
+  .brand { gap: 6px; flex-shrink: 0; }
+  .brand-text { font-size: 14px; letter-spacing: 0.06em; }
+  .nav-cta { padding: 10px 8px; }
   .cta { padding: 24px 16px; }
   .contact a { padding: 14px 12px; }
   .contact .email-address {
-    font-size: 13px;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
+    font-size: 14px;
+    letter-spacing: 0;
+    white-space: normal;
   }
 }
 
 @media (max-width: 360px) {
   .wrap { width: min(100% - 20px, 1120px); }
-  .contact .email-address { font-size: 12px; }
+  .contact .email-address { font-size: 14px; }
 }
 
 @media (max-width: 340px) {
@@ -834,7 +963,7 @@ footer {
         <h1>Where Intelligence Becomes Results.</h1>
         <p class="lede">We help organizations find where time, information, and operational capability are wasted — and what management should improve first.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#contact">Request an Intelligence Assessment</a>
+          <a class="button primary" href="#contact">Request an Assessment</a>
           <a class="button ghost" href="#audit">Explore the method</a>
         </div>
       </div>
@@ -956,6 +1085,32 @@ footer {
         </div>
       </div>
     </div>
+    <figure class="deliverable" aria-labelledby="deliverable-heading">
+      <p class="deliverable-label" id="deliverable-heading">Illustrative deliverable structure</p>
+      <h3 class="deliverable-title">Diagnose → Baseline → 30/60/90-day roadmap</h3>
+      <p class="deliverable-note">This is the engagement structure a client receives. It is not a scored result, and it does not represent any organization.</p>
+      <div class="deliverable-flow">
+        <article class="deliverable-stage">
+          <span class="n">01</span>
+          <h3>Diagnose</h3>
+          <p>Understand how leadership, people, processes, information, and technology work together before recommending solutions.</p>
+        </article>
+        <article class="deliverable-stage">
+          <span class="n">02</span>
+          <h3>Baseline</h3>
+          <p>Establish an evidence-backed KII capability baseline across the eight dimensions. Scores appear only when evidence supports them.</p>
+        </article>
+        <article class="deliverable-stage">
+          <span class="n">03</span>
+          <h3>30/60/90-day roadmap</h3>
+          <ol>
+            <li>30 days — stabilize the highest-priority findings.</li>
+            <li>60 days — put agreed improvements into operating rhythm.</li>
+            <li>90 days — reassess capability and set the next cycle.</li>
+          </ol>
+        </article>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -1006,16 +1161,26 @@ footer {
   </div>
 </section>
 
+<section class="founder" id="founder" aria-labelledby="founder-heading">
+  <div class="wrap founder-inner">
+    <div>
+      <div class="kicker" id="founder-heading">Founder</div>
+      <p class="founder-name">Kelvin Odhiambo · Founder · Switzerland × Kenya</p>
+    </div>
+    <a href="https://www.linkedin.com/in/kelvin-odhiambo-b77432142">LinkedIn →</a>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <div class="cta">
       <div class="eyebrow">Founding Client Program</div>
-      <h2>Request an Intelligence Assessment.</h2>
+      <h2>Request an Assessment.</h2>
       <p>KEVARIX is selecting a limited number of organizations for its founding-client program. We diagnose first, establish evidence, and determine where improvement can create real business value.</p>
       <div class="contact">
         <a class="email-founder" href="mailto:Kevinodhiamboonyango254@gmail.com?subject=KEVARIX%20Intelligence%20Assessment">Email Founder<small class="email-address">Kevinodhiamboonyango254@<wbr>gmail.com</small></a>
-        <a href="https://wa.me/41762060238">WhatsApp / Phone<small>+41 76 206 02 38</small></a>
-        <a href="https://www.linkedin.com/in/kelvin-odhiambo-b77432142">LinkedIn<small>Kelvin Odhiambo · Founder</small></a>
+        <a class="whatsapp-path" href="https://wa.me/41762060238">WhatsApp / Phone<small>+41 76 206 02 38</small></a>
+        <a class="linkedin-path" href="https://www.linkedin.com/in/kelvin-odhiambo-b77432142">LinkedIn<small>Kelvin Odhiambo · Founder</small></a>
       </div>
       <p class="portal-link">Existing clients: <a href="https://api.kervarix.com/portal" rel="noopener">Client portal →</a></p>
     </div>

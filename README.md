@@ -1,6 +1,6 @@
 # KEVARIX Technologies — public site
 
-Brand-aligned landing (Intelligence Line, diagnose-first). Commercial front door is **Request an Intelligence Assessment**. Existing clients enter through the Client portal.
+Brand-aligned landing (Intelligence Line, diagnose-first). Commercial front door is **Request an Assessment**. Existing clients enter through the Client portal.
 
 ## Hosting
 
@@ -17,7 +17,7 @@ Brand domain `kevarix.com` purchase is **canceled** — keep the live edge on `k
 
 The marketing page does **not** render scored dashboards or fabricated KII results. Contact is email, WhatsApp, and LinkedIn. The Client portal is a subtle authenticated entry only.
 
-Keep `index.html` and `public/index.html` byte-identical. Static assets (`favicon.svg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`) live in `public/`.
+Keep `index.html` and `public/index.html` byte-identical. Static assets (`favicon.svg`, `apple-touch-icon.png`, `og-image.png`, `robots.txt`, `sitemap.xml`) live in `public/`.
 
 ## Local / deploy
 
