@@ -1,29 +1,23 @@
 # KEVARIX Technologies — public site
 
-Brand-aligned landing (Intelligence Line, diagnose-first). Live CTAs and thin portal entry point at the interim API edge.
+Brand-aligned landing (Intelligence Line, diagnose-first). Commercial front door is **Request an Intelligence Assessment**. Existing clients enter through the Client portal.
 
 ## Hosting
 
 Deployed as Cloudflare **Workers Static Assets** (`kevarix-site`).
 
-**Interim live hostnames (locked):**
+**Live hostnames:**
 
 - Site: https://kervarix.com · https://www.kervarix.com
-- API edge: https://api.kervarix.com (Worker proxy → Render)
+- Client portal: authenticated entry for existing clients
 
-Brand domain `kevarix.com` purchase is **canceled** — keep live edge on `kervarix.com` until Kelvin opens a new decision. See Project vault `docs/vault/03-product/cloudflare-connect-checklist.md`.
+Brand domain `kevarix.com` purchase is **canceled** — keep the live edge on `kervarix.com` until Kelvin opens a new decision. See Project vault `docs/vault/03-product/cloudflare-connect-checklist.md`.
 
-## Honest API wire
+## Public site
 
-Public site does **not** render scored dashboards. It links honestly to:
+The marketing page does **not** render scored dashboards or fabricated KII results. Contact is email, WhatsApp, and LinkedIn. The Client portal is a subtle authenticated entry only.
 
-| Entry | URL | Purpose |
-| --- | --- | --- |
-| Client portal | https://api.kervarix.com/portal | Thin authenticated founder/client overview (JWT) |
-| API reference | https://api.kervarix.com/docs | OpenAPI / Swagger |
-| Live health | https://api.kervarix.com/health | Service readiness |
-
-Commercial front door remains **Request an Intelligence Assessment** (email / WhatsApp / LinkedIn). Portal is authenticated entry only — no fabricated KII scores on the marketing page.
+Keep `index.html` and `public/index.html` byte-identical. Static assets (`favicon.svg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`) live in `public/`.
 
 ## Local / deploy
 
